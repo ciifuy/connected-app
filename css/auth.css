@@ -1,0 +1,224 @@
+/* ============================================================
+   AUTH — layar Masuk & Daftar (Hero Landing Layout)
+   ============================================================ */
+
+/* Lebarkan wadah saat di halaman login/register di desktop */
+@media (min-width: 900px) {
+  body.auth-mode .app-content {
+    max-width: 1120px;
+    padding: 36px 40px 56px;
+  }
+}
+
+#screen-login,
+#screen-register {
+  padding: 24px 20px 32px;
+  border: 1px solid var(--card-border);
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: var(--shadow-md);
+}
+
+/* Header atas khusus hero login */
+.auth-hero-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.auth-hero-links {
+  display: none;
+  align-items: center;
+  gap: 24px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.auth-pill-top {
+  padding: 9px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--purple);
+  font: 700 12px/1 var(--font-body);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--t-fast) var(--ease), background var(--t-fast);
+}
+
+.auth-pill-top:hover {
+  background: var(--lav);
+  transform: translateY(-1px);
+}
+
+/* Area Kolase Avatar Mengambang */
+.hero-collage {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  height: 230px;
+  margin: 4px auto 18px;
+}
+
+.col-node {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: var(--lav);
+  color: var(--purple);
+  font-family: var(--font-head);
+  font-weight: 800;
+  box-shadow: 0 8px 22px #4c31531f;
+  animation: floatDot 4.5s ease-in-out infinite;
+}
+
+.plus-badge {
+  position: absolute;
+  bottom: -2px;
+  left: -2px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--purple);
+  color: #fff;
+  font: 700 12px/1 var(--font-body);
+}
+
+/* Ukuran & posisi masing-masing lingkaran avatar */
+.n-lg-center { width: 82px; height: 82px; font-size: 28px; top: 22px; left: calc(50% - 76px); }
+.n-lg-bottom { width: 78px; height: 78px; font-size: 26px; bottom: 18px; left: calc(50% - 6px); animation-delay: -1.4s; }
+.n-md-left   { width: 64px; height: 64px; font-size: 22px; top: 82px; left: 16%; animation-delay: -0.7s; }
+.n-md-right  { width: 66px; height: 66px; font-size: 22px; top: 76px; right: 16%; animation-delay: -2.1s; }
+.n-sm-left   { width: 42px; height: 42px; font-size: 15px; top: 34px; left: 8%; animation-delay: -1.1s; }
+.n-sm-right  { width: 42px; height: 42px; font-size: 15px; top: 38px; right: 8%; animation-delay: -2.6s; }
+.n-xs-bottom { width: 46px; height: 46px; font-size: 16px; bottom: 24px; left: 32%; animation-delay: -1.8s; }
+
+.n-sm-left .plus-badge,
+.n-sm-right .plus-badge,
+.n-xs-bottom .plus-badge {
+  width: 16px;
+  height: 16px;
+  font-size: 10px;
+}
+
+/* Bintang sparkle kecil */
+.sparkle {
+  position: absolute;
+  color: #b79dc4;
+  font-size: 14px;
+  pointer-events: none;
+  animation: pulseSparkle 3s ease-in-out infinite;
+}
+.s-1 { top: 24px; left: 26%; }
+.s-2 { bottom: 32px; left: 24%; animation-delay: -1s; }
+.s-3 { top: 44px; right: 27%; animation-delay: -1.8s; }
+.s-4 { bottom: 26px; right: 26%; animation-delay: -2.4s; }
+
+@keyframes pulseSparkle {
+  0%, 100% { opacity: .45; transform: scale(.9); }
+  50%      { opacity: 1; transform: scale(1.2); }
+}
+
+/* Floating notification pills */
+.float-pill {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px 7px 8px;
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 8px 20px #4c31531a;
+  text-align: left;
+  z-index: 2;
+}
+
+.pill-icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--lav);
+  color: var(--purple);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.float-pill small { display: block; font-size: 9px; color: var(--muted); line-height: 1.1; }
+.float-pill b     { display: block; font-size: 11px; color: var(--ink); line-height: 1.2; }
+
+.p-top-left  { top: 14px; left: 20%; }
+.p-bot-left  { bottom: 16px; left: 8%; }
+.p-top-right { top: 22px; right: 19%; }
+.p-bot-right { bottom: 14px; right: 9%; }
+
+/* Teks Hero Tengah */
+.hero-copy {
+  max-width: 520px;
+  margin: 0 auto 24px;
+  text-align: center;
+}
+
+.hero-copy h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.hero-copy .intro {
+  margin: 0 auto;
+  max-width: 420px;
+}
+
+/* Form kompak di bawah hero */
+.auth-compact-form {
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+.hero-cta-btn {
+  border-radius: 999px !important;
+  margin-top: 6px;
+}
+
+.switch-auth {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- Responsif ---------- */
+
+@media (max-width: 640px) {
+  .hero-collage { height: 190px; }
+  .float-pill { display: none; } /* sembunyikan pill melayang di layar HP sempit agar kolase tidak penuh */
+  .n-md-left  { left: 10%; }
+  .n-md-right { right: 10%; }
+}
+
+@media (min-width: 900px) {
+  #screen-login {
+    padding: 32px 48px 44px;
+  }
+
+  #screen-register {
+    max-width: 480px;
+    margin: 32px auto 0;
+    padding: 36px 36px 32px;
+  }
+
+  .auth-hero-links {
+    display: flex;
+  }
+}

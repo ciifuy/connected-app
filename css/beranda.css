@@ -1,0 +1,456 @@
+/* ============================================================
+   BERANDA — banner lokasi, radar scan, kartu orang di sekitar
+   ============================================================ */
+
+.location-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0 25px;
+  padding: 13px;
+  border: 1px solid var(--card-border);
+  border-radius: 13px;
+  background: linear-gradient(135deg, #fff, #f7f0fa);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--t-base) var(--ease), box-shadow var(--t-base);
+}
+
+.location-banner:hover { transform: translateY(-2px); box-shadow: 0 8px 20px #4933541a; }
+
+.location-banner.expired { background: #fdf2f2; }
+
+.location-banner div { flex: 1; }
+
+.location-banner b,
+.location-banner small { display: block; }
+
+.location-banner b { font-size: 11px; }
+
+.location-banner small { margin-top: 3px; font-size: 9px; color: var(--muted); }
+
+.pin {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 11px;
+  background: #e9dfed;
+  color: var(--purple);
+  font-size: 20px;
+  animation: floatDot 3s ease-in-out infinite;
+}
+
+.loc-bar {
+  height: 3px;
+  margin-top: 6px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #e6dbe9;
+}
+
+.loc-bar span {
+  display: block;
+  height: 100%;
+  background: var(--purple);
+  transition: width .6s var(--ease);
+}
+
+.scan-card {
+  margin-bottom: 20px;
+  padding: 18px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+
+.radar {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  margin: 6px auto 12px;
+  overflow: hidden;
+  border: 1px solid #e3d8e7;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f5eef8 0 40%, #f0e7f3 41% 100%);
+  box-shadow: 0 0 0 6px #f5eef8, 0 10px 30px #4933541a;
+}
+
+.radar::before,
+.radar::after {
+  content: "";
+  position: absolute;
+  border: 1px solid #e3d8e7;
+  border-radius: 50%;
+}
+
+.radar::before { inset: 26%; }
+
+.radar::after { inset: 44%; }
+
+.radar .core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--purple);
+}
+
+.radar .core::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 2px solid var(--purple);
+  border-radius: 50%;
+  opacity: .5;
+  animation: pulse 1.6s ease-out infinite;
+}
+
+@keyframes pulse {
+  from { transform: scale(.6); opacity: .6; }
+  to   { transform: scale(2);  opacity: 0; }
+}
+
+.sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 280deg, rgba(122, 92, 142, .35) 360deg);
+  animation: spin 1.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.blip {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border: 2px solid #f5eef8;
+  border-radius: 50%;
+  background: var(--purple);
+  transform: scale(0);
+  transition: transform .35s var(--spring);
+}
+
+.blip.on { transform: scale(1); animation: blipGlow 2s ease-in-out infinite .4s; }
+
+@keyframes blipGlow {
+  50% { box-shadow: 0 0 0 5px #49335426; }
+}
+
+.scan-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 11px;
+  color: #b3a9b9;
+  transition: color var(--t-base), transform var(--t-base) var(--ease);
+}
+
+.scan-step .d {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #d9cede;
+  border-radius: 50%;
+  font-size: 9px;
+  color: transparent;
+  transition: all var(--t-base) var(--spring);
+}
+
+.scan-step.on { color: var(--ink); transform: translateX(3px); }
+
+.scan-step.on .d {
+  border-color: var(--purple);
+  background: var(--purple);
+  color: #fff;
+  transform: scale(1.1);
+}
+
+.people-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 11px;
+}
+
+.person-card {
+  padding: 12px;
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform var(--t-base) var(--ease), border-color var(--t-base), box-shadow var(--t-base);
+}
+
+.person-card:hover {
+  transform: translateY(-4px);
+  border-color: #d6c5de;
+  box-shadow: 0 12px 26px #4933541c;
+}
+
+.person-card:active { transform: translateY(-1px) scale(.98); }
+
+.person-card b { display: block; font-size: 11px; }
+
+.person-card small { font-size: 9px; color: var(--muted); }
+
+.person-card .avatar {
+  width: 54px;
+  height: 54px;
+  margin-bottom: 9px;
+  transition: transform var(--t-base) var(--spring);
+}
+
+.person-card:hover .avatar { transform: scale(1.08) rotate(-3deg); }
+
+.person-card .distance {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 7px;
+  font-size: 9px;
+  color: #8b7398;
+}
+
+.person-card .distance .why { font-size: 8px; color: #b39cbd; }
+
+.people-grid > .person-card { animation: rise .5s var(--ease) both; }
+
+.people-grid > .person-card:nth-child(1) { animation-delay: .04s; }
+
+.people-grid > .person-card:nth-child(2) { animation-delay: .09s; }
+
+.people-grid > .person-card:nth-child(3) { animation-delay: .14s; }
+
+.people-grid > .person-card:nth-child(4) { animation-delay: .19s; }
+
+.people-grid > .person-card:nth-child(5) { animation-delay: .24s; }
+
+.people-grid > .person-card:nth-child(n+6) { animation-delay: .29s; }
+
+/* ---------- Elemen Tambahan Beranda Modern ---------- */
+
+.discover-top {
+  display: none;
+}
+
+.discover-aside {
+  margin-top: 22px;
+  display: grid;
+  gap: 16px;
+}
+
+.widget-more-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--lav2, #f5f0f8);
+  color: var(--purple);
+  font: 700 12px/1 var(--font-body);
+  cursor: pointer;
+  transition: background var(--t-fast);
+}
+
+.widget-more-btn:hover {
+  background: var(--lav);
+}
+
+.quick-activity-list {
+  display: grid;
+  gap: 10px;
+}
+
+.quick-act-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  background: #fff;
+  cursor: pointer;
+  transition: background var(--t-fast), transform var(--t-fast);
+}
+
+.quick-act-item:hover {
+  background: var(--lav);
+  transform: translateX(2px);
+}
+
+.qa-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--lav);
+  color: var(--purple);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.quick-act-item b { display: block; font-size: 13px; color: var(--ink); }
+.quick-act-item small { display: block; font-size: 11px; color: var(--muted); }
+
+/* ---------- Responsif ---------- */
+
+@media (max-width: 599px) {
+  .person-card b { font-size: 13px; }
+
+  .person-card small,
+  .person-card .distance { font-size: 11px; }
+
+  .person-card .distance .why { font-size: 10px; }
+
+  .person-card .avatar { width: 56px; height: 56px; }
+
+  .people-grid { gap: 12px; }
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .people-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 900px) {
+  .people-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+  .person-card { padding: 18px; border-radius: 16px; }
+
+  .person-card .avatar { width: 60px; height: 60px; font-size: 20px; }
+
+  .person-card b { font-size: 14px; }
+
+  .person-card small,
+  .person-card .distance { font-size: 12px; }
+
+  .person-card .distance .why { font-size: 11px; }
+
+  .location-banner { margin-top: 0; padding: 16px 18px; }
+
+  .location-banner b { font-size: 13px; }
+
+  .location-banner small { font-size: 11px; }
+
+  .pin { width: 42px; height: 42px; }
+}
+
+/* ---------- Layout 3-Kolom Desktop (ala Zen / Modern Feed) ---------- */
+
+@media (min-width: 1024px) {
+  .app-content:has(#screen-discover.active) {
+    max-width: 1240px;
+    padding: 28px 36px 48px;
+  }
+
+  .discover-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 28px;
+    align-items: start;
+  }
+
+  /* Di dalam kartu putih tengah, ubah jadi 2 kolom agar kartu orang lega */
+  .discover-layout .people-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .discover-top {
+    display: block;
+    margin-bottom: 18px;
+  }
+
+  .discover-search {
+    margin: 0 0 14px;
+    border-radius: 999px;
+    background: #fff;
+    cursor: pointer;
+  }
+
+  .discover-search input {
+    cursor: pointer;
+  }
+
+  .discover-tabs {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+  }
+
+  .d-tab {
+    position: relative;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font: 600 13px/1 var(--font-body);
+    cursor: pointer;
+    padding: 4px 2px;
+    transition: color var(--t-fast);
+  }
+
+  .d-tab:hover,
+  .d-tab.active {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .d-tab.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -11px;
+    height: 2.5px;
+    border-radius: 2px;
+    background: var(--purple);
+  }
+
+  .feed-card-box {
+    padding: 22px 24px;
+    border: 1px solid var(--card-border);
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .feed-card-box .section-heading {
+    margin-top: 0;
+  }
+
+  .discover-aside {
+    position: sticky;
+    top: 28px;
+    margin-top: 0;
+    gap: 20px;
+  }
+
+  .widget-card {
+    padding: 20px;
+    border: 1px solid var(--card-border);
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .widget-card .section-heading {
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+
+  .quick-act-item {
+    border: 0;
+    background: var(--bg);
+  }
+}

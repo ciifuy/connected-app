@@ -1,0 +1,75 @@
+/* ============================================================
+   LOKASI — layar aktifkan lokasi & lokasi kedaluwarsa
+   ============================================================ */
+
+.location-illustration {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 190px;
+  margin: 5px 0 25px;
+  background: radial-gradient(circle, #f5eff7 0 35%, transparent 36%);
+}
+
+.map-ring { position: absolute; border: 1px solid #e7dce9; border-radius: 50%; }
+
+.ring-a { width: 145px; height: 145px; animation: ring 2.2s ease-out infinite; }
+
+.ring-b { width: 190px; height: 190px; animation: ring 2.2s ease-out infinite .8s; }
+
+@keyframes ring {
+  from { transform: scale(.85); opacity: .8; }
+  to   { transform: scale(1.15); opacity: 0; }
+}
+
+.map-pin {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 20px;
+  background: var(--purple);
+  color: #fff;
+  font-size: 28px;
+  box-shadow: 0 10px 25px #49335440;
+  animation: pinBounce 2.4s ease-in-out infinite;
+}
+
+@keyframes pinBounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+.location-illustration + .eyebrow { margin-bottom: 8px; }
+
+.location-illustration ~ .muted { max-width: 290px; margin: 0 auto 22px; }
+
+.expired-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 210px;
+}
+
+.expired-circle {
+  display: grid;
+  place-items: center;
+  width: 115px;
+  height: 115px;
+  border-radius: 50%;
+  background: #f2eaf5;
+  color: var(--purple);
+  font-size: 48px;
+  box-shadow: 0 0 0 20px #faf7fb, 0 0 0 21px #eee5f0;
+  animation: floatDot 3s ease-in-out infinite;
+}
+
+.expired-visual span { position: absolute; color: #b39cbd; animation: twinkle 2.4s ease-in-out infinite; }
+
+.expired-visual span:nth-child(2) { top: 38px; right: 55px; }
+
+.expired-visual span:nth-child(3) { bottom: 35px; left: 55px; animation-delay: -1.2s; }
+
+@keyframes twinkle { 50% { opacity: .35; transform: scale(.85); } }
+
+.expired-visual ~ .muted { max-width: 290px; margin: 10px auto 22px; }

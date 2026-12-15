@@ -1,0 +1,93 @@
+/* ============================================================
+   NOTIFIKASI — kartu notifikasi
+   ============================================================ */
+
+.notif-list { display: grid; gap: 10px; }
+
+.notice-card {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform var(--t-base) var(--ease), box-shadow var(--t-base);
+}
+
+.notice-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+.notice-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--lav);
+  color: var(--purple);
+  font-size: 18px;
+}
+
+.notice-card b { font-size: 11px; }
+
+.notice-card p { margin: 5px 0; font-size: 10px; color: var(--muted); }
+
+.notice-card small { font-size: 9px; color: #b1a8b5; }
+
+.notice-card.unread::after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  right: 14px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--purple);
+  animation: beat 1.6s ease-in-out infinite;
+}
+
+/* ---------- Responsif ---------- */
+
+@media (max-width: 599px) {
+  .notice-card b { font-size: 13px; }
+
+  .notice-card p { font-size: 12px; }
+
+  .notice-card small { font-size: 10px; }
+}
+
+@media (min-width: 900px) {
+  .notif-list { gap: 12px; }
+
+  .notice-card b { font-size: 14px; }
+
+  .notice-card p { font-size: 13px; }
+
+  .notice-card small { font-size: 11px; }
+}
+
+/* ---------- Tombol aksi permintaan koneksi ---------- */
+.notice-card > div:last-child > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.notice-card .primary-button,
+.notice-card .secondary-button {
+  margin: 0 !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 0 16px !important;
+  width: auto !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 12px;
+  line-height: 1;
+}

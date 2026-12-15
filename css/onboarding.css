@@ -1,0 +1,140 @@
+/* ============================================================
+   ONBOARDING — isi profil 3 langkah
+   ============================================================ */
+
+.addrow input,
+#obBio {
+  padding: 0 13px;
+  border: 1px solid #eee8f0;
+  border-radius: 11px;
+  transition: border-color var(--t-base), box-shadow var(--t-base), background var(--t-base);
+}
+
+.addrow input:focus {
+  border-color: #a991b4;
+  box-shadow: 0 0 0 4px #a991b422;
+}
+
+#screen-onboarding {
+  padding: 28px 24px 26px;
+  border: 1px solid var(--card-border);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: var(--shadow-md);
+}
+
+.onboarding-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.progress-track {
+  flex: 1;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #ece5f0;
+}
+
+.progress-track span {
+  display: block;
+  width: 33.33%;
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--purple), var(--purple2));
+  transition: width .5s var(--ease);
+}
+
+.onboarding-header small { white-space: nowrap; font-size: 10px; }
+
+.ob-step { display: none; }
+
+.ob-step.active { display: block; animation: slideIn .4s var(--ease); }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(18px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.chip-select {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.ob-summary {
+  margin-bottom: 16px;
+  padding: 18px;
+  border-radius: var(--radius);
+  background: var(--lav2);
+}
+
+.ob-summary-avatar {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #eadde9, #f5e5dc);
+  box-shadow: 0 0 0 1px #eee5ef;
+  color: var(--purple);
+  font: 800 24px var(--font-head);
+}
+
+.ob-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0eaf4;
+  font-size: 11px;
+}
+
+.ob-summary-row:last-child { border-bottom: 0; }
+
+.ob-summary-row span { flex-shrink: 0; color: var(--muted); }
+
+.ob-summary-row b { text-align: right; font-weight: 600; }
+
+.addrow { display: flex; gap: 6px; margin-top: 8px; }
+
+.addrow input {
+  flex: 1;
+  padding: 8px 10px;
+  outline: 0;
+  font: 11px var(--font-body);
+}
+
+.addrow button {
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--purple);
+  color: #fff;
+  font: 700 10px var(--font-body);
+  cursor: pointer;
+  transition: transform var(--t-fast) var(--spring), box-shadow var(--t-base);
+}
+
+.addrow button:hover { box-shadow: 0 5px 12px #49335430; transform: translateY(-1px); }
+
+.addrow button:active { transform: scale(.94); }
+
+/* ---------- Responsif ---------- */
+
+@media (max-width: 599px) {
+  .addrow input { font-size: 16px; }
+}
+
+@media (min-width: 900px) {
+  #screen-onboarding {
+    max-width: 520px;
+    margin: 40px auto 0;
+    padding: 36px 36px 32px;
+  }
+}

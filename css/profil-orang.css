@@ -1,0 +1,76 @@
+/* ============================================================
+   PROFIL ORANG LAIN — detail orang, kartu detail, chip minat
+   ============================================================ */
+
+.person-avatar {
+  display: grid;
+  place-items: center;
+  width: 82px;
+  height: 82px;
+  margin: 0 auto 12px;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #eadde9, #f5e5dc);
+  box-shadow: 0 0 0 1px #eee5ef, 0 10px 24px #4933541a;
+  color: var(--purple);
+  font: 800 29px var(--font-head);
+  transition: transform var(--t-base) var(--spring);
+}
+
+.person-avatar:hover { transform: scale(1.06) rotate(-3deg); }
+
+.person-profile { padding: 15px 0 22px; text-align: center; }
+
+.person-profile h1 { margin-top: 14px; font-size: 25px; }
+
+.person-avatar { width: 100px; height: 100px; font-size: 34px; }
+
+.detail-card {
+  margin-bottom: 14px;
+  padding: 16px;
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--t-base) var(--ease), box-shadow var(--t-base);
+}
+
+.detail-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px #49335414; }
+
+.detail-card b { font-size: 11px; }
+
+.detail-card p { font-size: 11px; line-height: 1.6; color: var(--muted); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+
+.chips span {
+  padding: 7px 10px;
+  border-radius: 30px;
+  background: #eee7f1;
+  color: #755f80;
+  font-size: 9px;
+  transition: transform var(--t-fast) var(--spring);
+}
+
+.chips span:hover { transform: translateY(-2px); }
+
+.chips span.sh { background: var(--purple); color: #fff; }
+
+/* ---------- Responsif ---------- */
+
+@media (max-width: 599px) {
+  .detail-card b,
+  .detail-card p { font-size: 13px; }
+
+  .chips span { font-size: 11px; padding: 8px 12px; }
+}
+
+@media (min-width: 900px) {
+  .detail-card { padding: 20px; }
+
+  .detail-card b { font-size: 13px; }
+
+  .detail-card p { font-size: 13px; }
+
+  .chips span { padding: 8px 13px; font-size: 11px; }
+}

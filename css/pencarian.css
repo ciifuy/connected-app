@@ -1,0 +1,33 @@
+/* ============================================================
+   PENCARIAN — filter & hasil pencarian teman
+   ============================================================ */
+
+.filter-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+
+.filter-chip {
+  padding: 7px 10px;
+  border: 1px solid var(--card-border);
+  border-radius: 30px;
+  background: #ffffffb3;
+  color: #66506f;
+  font-size: 9px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--t-fast) var(--spring), background var(--t-base), color var(--t-base);
+}
+
+.filter-chip:hover { background: #fff; transform: translateY(-1px); }
+
+.filter-chip:active { transform: scale(.94); }
+
+.filter-chip.selected { border-color: var(--purple); background: var(--purple); color: #fff; }
+
+/* ---------- Responsif ---------- */
+
+@media (max-width: 599px) {
+  .filter-chip { font-size: 11px; padding: 8px 12px; }
+}
+
+@media (min-width: 900px) {
+  .filter-chip { padding: 9px 14px; font-size: 12px; }
+}

@@ -1,0 +1,370 @@
+/* ============================================================
+   PROFIL — profil saya, statistik, menu terkelompok, tombol demo
+   ============================================================ */
+
+#screen-profile {
+  padding-bottom: 44px;
+}
+
+.profile-layout,
+.profile-left-col,
+.profile-right-col {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+/* ---------- Kartu Identitas Horizontal di Atas ---------- */
+.profile-header-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.profile-avatar {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin: 0;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #eadde9, #f5e5dc);
+  box-shadow: 0 0 0 1px #eee5ef, 0 8px 20px #4933541a;
+  color: var(--purple);
+  font: 800 25px/1 var(--font-head);
+  transition: transform var(--t-base) var(--spring);
+}
+
+.profile-avatar:hover { transform: scale(1.06) rotate(-3deg); }
+
+.profile-header-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.profile-header-info h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profile-header-info p {
+  margin: 3px 0 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profile-pill {
+  display: inline-block;
+  margin-top: 0;
+  padding: 5px 11px;
+  border-radius: 30px;
+  background: #f3edf5;
+  color: #81698d;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* ---------- Kartu Statistik Ringkas ---------- */
+.stats-row.profile-stats-card {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 0;
+  padding: 15px 0;
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.stats-row div:nth-child(3) { display: none; }
+
+.stats-row div {
+  flex: 1;
+  text-align: center;
+  transition: transform var(--t-base) var(--spring);
+}
+
+.stats-row div:first-child {
+  border-right: 1px solid var(--line);
+}
+
+.stats-row div:hover { transform: translateY(-3px); }
+
+.stats-row b,
+.stats-row small { display: block; }
+
+.stats-row b { font: 800 17px var(--font-head); color: var(--ink); }
+
+.stats-row small { margin-top: 3px; font-size: 10px; color: var(--muted); }
+
+/* ---------- Label Kategori Grup ("Akun & Koneksi", "Minat", dll) ---------- */
+.profile-group-label {
+  margin: 6px 4px -4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* ---------- Kartu Putih Pengelompokan Menu ---------- */
+.profile-group-card {
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.profile-group-card .menu-list {
+  margin-top: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.menu-list button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  text-align: left;
+  font: 600 13px var(--font-body);
+  cursor: pointer;
+  transition: background var(--t-base), padding var(--t-base) var(--ease);
+}
+
+.menu-list button:last-child { border-bottom: 0; }
+
+.menu-list button:hover { background: var(--lav2); padding-left: 22px; }
+
+.m-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: #f3edf5;
+  color: #8a7395;
+  flex-shrink: 0;
+  transition: transform var(--t-base) var(--spring);
+}
+
+.menu-list button:hover .m-icon { transform: scale(1.12); }
+
+.m-icon svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  fill: none;
+}
+
+.m-label {
+  flex: 1;
+}
+
+.m-val {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+.menu-list button i {
+  margin-left: auto;
+  color: #aaa;
+  font-size: 16px;
+  font-style: normal;
+  transition: transform var(--t-base) var(--ease), color var(--t-base);
+}
+
+.menu-list button:hover i { transform: translateX(4px); color: var(--purple); }
+
+.menu-list button.logout-btn {
+  color: #b84a5a;
+}
+
+.menu-list button.logout-btn .m-icon {
+  background: #fdf2f4;
+  color: #b84a5a;
+}
+
+/* ---------- Form Edit Cepat & Minat ---------- */
+.profile-edit-box {
+  display: grid;
+  gap: 12px;
+  padding: 16px 18px;
+}
+
+.profile-edit-box label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.profile-input {
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid #eee8f0;
+  border-radius: 10px;
+  background: #fbf9fc;
+  outline: 0;
+  resize: none;
+  font: 12px var(--font-body);
+  transition: border-color var(--t-base), box-shadow var(--t-base), background var(--t-base);
+}
+
+textarea.profile-input {
+  padding: 10px 13px;
+  border: 1px solid #eee8f0;
+  border-radius: 11px;
+}
+
+.profile-input:hover { border-color: #d9cce0; }
+
+.profile-input:focus { border-color: #a991b4; background: #fff; box-shadow: 0 0 0 4px #a991b422; }
+
+.profile-ints-box {
+  padding: 16px;
+}
+
+/* ---------- Accordion Terlipat & Tombol Demo ---------- */
+.demo-accordion {
+  margin-top: 4px;
+  padding: 11px 16px;
+  border: 1px dashed #d8cade;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.demo-accordion summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: #8a7395;
+  cursor: pointer;
+  list-style: none;
+}
+
+.demo-accordion summary::-webkit-details-marker { display: none; }
+
+.demo-accordion summary::after {
+  content: "▾";
+  font-size: 13px;
+  transition: transform var(--t-fast);
+}
+
+.demo-accordion[open] summary::after { transform: rotate(180deg); }
+
+.demo-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ghost {
+  display: block;
+  width: 100%;
+  margin-top: 0;
+  padding: 9px;
+  border: 1px dashed #d8cade;
+  border-radius: 10px;
+  background: none;
+  color: #8a7395;
+  font: 600 11px var(--font-body);
+  cursor: pointer;
+  transition: background var(--t-base), border-color var(--t-base), transform var(--t-fast);
+}
+
+.ghost:hover { background: #faf7fb; border-color: #b9a3c4; }
+
+.ghost:active { transform: scale(.98); }
+
+/* ---------- Responsif ---------- */
+
+@media (max-width: 599px) {
+  .stats-row small { font-size: 11px; }
+
+  .menu-list button { font-size: 13px; padding: 15px 14px; }
+
+  .profile-input { font-size: 16px; }
+}
+
+@media (min-width: 900px) {
+  .stats-row b { font-size: 20px; }
+
+  .stats-row small { font-size: 11px; }
+
+  .menu-list button { padding: 15px 18px; font-size: 14px; }
+}
+
+@media (min-width: 1024px) {
+  .app-content:has(#screen-profile.active) {
+    max-width: 860px;
+    padding: 44px 48px 72px;
+  }
+
+  .profile-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .profile-left-col {
+    position: static;
+  }
+  
+  .profile-header-card {
+    padding: 26px 28px;
+    gap: 20px;
+  }
+
+  .profile-avatar {
+    width: 76px;
+    height: 76px;
+    font-size: 28px;
+  }
+
+  .stats-row.profile-stats-card {
+    padding: 18px 0;
+  }
+
+  .profile-edit-box {
+    padding: 22px 24px;
+    gap: 16px;
+  }
+
+  .profile-ints-box {
+    padding: 22px 24px;
+  }
+
+  .profile-group-card .menu-list button {
+    padding: 18px 24px;
+  }
+
+  .profile-group-card .menu-list button:hover {
+    padding-left: 30px;
+  }
+}

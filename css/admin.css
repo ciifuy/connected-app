@@ -1,0 +1,679 @@
+/* ============================================================
+   ADMIN — Editorial & Clean Style (Selaras dengan UI User Connected)
+   ============================================================ */
+
+body,
+input,
+button {
+  font-family: var(--font-body);
+}
+
+.admin-login-card h1,
+.admin-header h1,
+.panel-head h2 {
+  font-family: var(--font-head);
+}
+
+.admin-tag {
+  margin-left: 6px;
+  padding: 2px 7px;
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--muted);
+  font: 700 9px/1 var(--font-body);
+  letter-spacing: 0.6px;
+  vertical-align: middle;
+}
+
+/* ---------- Layar Login Admin (Bersih & Minimalis seperti User) ---------- */
+.admin-login-wrap {
+  min-height: calc(100vh - 110px);
+  display: grid;
+  place-items: center;
+}
+
+.admin-login-card {
+  width: 100%;
+  max-width: 390px;
+  padding: 36px 30px;
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px #4933540a;
+  text-align: left;
+}
+
+.admin-login-card .brand {
+  justify-content: flex-start !important;
+  margin-bottom: 18px !important;
+}
+
+.admin-badge-pill {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 0;
+  background: none;
+  color: var(--purple);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.admin-login-card h1 {
+  font-size: 22px;
+  letter-spacing: -0.4px;
+  margin-bottom: 4px;
+}
+
+.admin-login-card > p.muted {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.admin-form {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.admin-form label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.admin-form input,
+.admin-search,
+.inline-add-form input {
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px 14px;
+  border: 1px solid #e9e1ed;
+  border-radius: 12px;
+  background: #fbf9fc;
+  color: var(--ink);
+  font: 500 13px var(--font-body);
+  outline: none;
+  transition: border-color var(--t-fast), background var(--t-fast), box-shadow var(--t-fast);
+}
+
+.admin-form input:focus,
+.admin-search:focus,
+.inline-add-form input:focus {
+  border-color: var(--purple);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(122, 92, 142, 0.1);
+}
+
+.admin-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn-delete-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #ebd5da;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #9e4756;
+  cursor: pointer;
+  transition: background var(--t-fast), color var(--t-fast), transform var(--t-fast);
+}
+
+.btn-delete-icon:hover {
+  background: #fdf2f4;
+  transform: scale(1.05);
+}
+
+.btn-delete-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- Input Kata Sandi + Ikon Mata ---------- */
+.pass-field {
+  position: relative;
+  margin-top: 6px;
+}
+
+.pass-field input {
+  margin-top: 0;
+  padding-right: 42px;
+}
+
+.toggle-pass {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color var(--t-fast), background var(--t-fast);
+}
+
+.toggle-pass:hover {
+  color: var(--purple);
+  background: var(--lav);
+}
+
+.toggle-pass svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* ---------- Tombol Utama Ungu (Masuk Dashboard & + Tambah) ---------- */
+.primary-button {
+  width: 100%;
+  margin-top: 4px;
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #5a4068, var(--purple));
+  box-shadow: 0 8px 20px #4933542e, inset 0 1px 0 #ffffff26;
+  color: #ffffff;
+  font: 700 13.5px/1 var(--font-body);
+  cursor: pointer;
+  transition: transform var(--t-fast) var(--ease), box-shadow var(--t-base), opacity var(--t-fast);
+}
+
+.primary-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px #4933543d, inset 0 1px 0 #ffffff33;
+}
+
+.primary-button:active {
+  transform: scale(0.98);
+}
+
+/* Sembunyikan topbar & tombol kembali di mode login */
+body.auth-mode .topbar {
+  display: none;
+}
+
+/* ---------- Header Halaman ---------- */
+.admin-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  color: var(--muted);
+}
+
+.admin-header h1 {
+  font-size: 24px;
+  letter-spacing: -0.5px;
+  margin: 0;
+}
+
+.status-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--purple);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ---------- Statistik Ringkas (1 Kartu Terpadu ala Stats User, bukan 4 Kotak Terpisah) ---------- */
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin-bottom: 22px;
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .admin-stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.stat-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 18px 20px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+}
+
+.stat-box:nth-child(2n) {
+  border-right: 0;
+}
+
+@media (min-width: 768px) {
+  .stat-box {
+    border-bottom: 0;
+  }
+  .stat-box:nth-child(2n) {
+    border-right: 1px solid var(--line);
+  }
+  .stat-box:last-child {
+    border-right: 0;
+  }
+}
+
+/* Sembunyikan emoji/ikon besar biar gak kelihatan template AI */
+.stat-icon {
+  display: none;
+}
+
+.stat-box small {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.stat-box b {
+  font: 800 22px/1.15 var(--font-head);
+  letter-spacing: -0.5px;
+  color: var(--ink);
+}
+
+/* ---------- Kartu Panel & Daftar Baris (List Menyatu, Bukan Kartu Bertumpuk) ---------- */
+.admin-panel-card {
+  padding: 20px 22px;
+  border: 1px solid var(--card-border);
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.panel-head h2 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.link-btn {
+  border: 0;
+  background: none;
+  color: var(--purple);
+  font: 700 12px var(--font-body);
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+/* List menyatu dengan garis pemisah tipis seperti daftar chat/menu di UI User */
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.admin-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  transition: background var(--t-fast), padding var(--t-fast) var(--ease);
+}
+
+.admin-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 4px;
+}
+
+.admin-row:hover {
+  background: #faf6fc;
+  padding-left: 10px;
+  padding-right: 10px;
+  border-radius: 12px;
+}
+
+.admin-row-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.admin-row-info b {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.admin-row-info small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* Status lebih kalem dan menyatu dengan palet ungu/netral */
+.badge-status {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badge-status.ok {
+  background: var(--lav);
+  color: var(--purple);
+}
+
+.badge-status.warn {
+  background: #f5eef0;
+  color: #9e4756;
+}
+
+.btn-danger-sm,
+.btn-neutral-sm {
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: 700 11px var(--font-body);
+  cursor: pointer;
+  transition: background var(--t-fast), transform var(--t-fast);
+}
+
+.btn-danger-sm {
+  border-color: #ebd5da;
+  background: #ffffff;
+  color: #9e4756;
+}
+
+.btn-danger-sm:hover {
+  background: #fdf2f4;
+}
+
+.btn-neutral-sm {
+  border-color: var(--card-border);
+  background: #ffffff;
+  color: var(--purple);
+}
+
+.btn-neutral-sm:hover {
+  background: var(--lav);
+}
+
+/* ---------- Kelola Minat (Menyatu dengan Gaya Chip User) ---------- */
+.inline-add-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.inline-add-form input {
+  margin-top: 0;
+}
+
+.admin-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border: 1px solid #eadfeb;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  transition: border-color var(--t-fast), background var(--t-fast);
+}
+
+.admin-chip:hover {
+  border-color: var(--purple);
+  background: #faf6fc;
+}
+
+.admin-chip button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.admin-chip button:hover {
+  color: #9e4756;
+}
+
+/* ============================================================
+   MODAL DETAIL PROFIL USER (ADMIN)
+   ============================================================ */
+.admin-row-left:hover b {
+  color: var(--purple);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.admin-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(34, 24, 41, 0.42);
+  backdrop-filter: blur(6px);
+  animation: fadeModal 0.2s ease;
+}
+
+@keyframes fadeModal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.admin-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  padding: 28px;
+  border-radius: 26px;
+  background: #ffffff;
+  border: 1px solid var(--card-border, #ece5f0);
+  box-shadow: 0 24px 54px rgba(56, 38, 66, 0.18);
+  animation: popModal 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes popModal {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.admin-modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--line, #eee7f2);
+  background: var(--lav2, #f7f3fa);
+  color: var(--muted, #7d7384);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.admin-modal-close:hover {
+  background: var(--lav, #ede4f3);
+  color: var(--ink, #2a2130);
+}
+
+.admin-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-right: 28px;
+}
+
+.admin-modal-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  background: var(--lav, #ede4f3);
+  color: var(--purple, #6f4b82);
+  font-family: var(--font-head);
+  font-size: 22px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.admin-modal-header h3 {
+  font-family: var(--font-head);
+  font-size: 19px;
+  margin: 0 0 2px;
+  color: var(--ink, #2a2130);
+}
+
+.admin-modal-sub {
+  font-size: 12.5px;
+  color: var(--muted, #7d7384);
+  margin: 0;
+}
+
+.admin-modal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.detail-box {
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: var(--lav2, #f7f3fa);
+  border: 1px solid var(--card-border, #ece5f0);
+}
+
+.detail-box small {
+  display: block;
+  font-size: 10.5px;
+  color: var(--muted, #7d7384);
+  margin-bottom: 3px;
+}
+
+.detail-box b {
+  font-size: 13px;
+  color: var(--ink, #2a2130);
+}
+
+.admin-modal-section {
+  margin-bottom: 16px;
+}
+
+.admin-modal-section > small {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--muted, #7d7384);
+  margin-bottom: 6px;
+}
+
+.detail-bio {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #faf8fc;
+  border: 1px solid var(--line, #eee7f2);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink, #2a2130);
+}
+
+.detail-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.detail-chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--lav, #ede4f3);
+  color: var(--purple, #6f4b82);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-modal-footer {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line, #eee7f2);
+}
+
+.btn-modal-delete {
+  padding: 0 16px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid #ebd5da;
+  background: #fdf2f4;
+  color: #9e4756;
+  font: 600 12.5px var(--font-body);
+  cursor: pointer;
+}
+
+.btn-modal-delete:hover {
+  background: #fae4e8;
+}
