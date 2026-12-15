@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#7A5C8E">
+    <title>Connected</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/onboarding.css">
+    <link rel="stylesheet" href="css/beranda.css">
+    <link rel="stylesheet" href="css/lokasi.css">
+    <link rel="stylesheet" href="css/pencarian.css">
+    <link rel="stylesheet" href="css/pesan.css">
+    <link rel="stylesheet" href="css/notifikasi.css">
+    <link rel="stylesheet" href="css/profil.css">
+    <link rel="stylesheet" href="css/profil-orang.css">
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+</head>
+
+<body class="auth-mode">
+    <main class="phone-shell">
+        <!-- Desktop sidebar -->
+        <aside class="desktop-sidebar">
+            <div class="brand"><span class="brand-mark">c</span><span>connected</span></div>
+            <nav class="side-nav">
+                <button class="side-item active" data-screen="discover" onclick="showScreen('discover')">
+                    <span><i data-lucide="home"></i></span><span>Beranda</span>
+                </button>
+                <button class="side-item" data-screen="messages" onclick="showScreen('messages')">
+                    <span><i data-lucide="message-square"></i></span><span>Pesan</span><i class="nav-badge"
+                        data-badge="messages"></i>
+                </button>
+                <button class="side-item" data-screen="notifications" onclick="showScreen('notifications')">
+                    <span><i data-lucide="bell"></i></span><span>Notifikasi</span><i class="nav-badge"
+                        data-badge="notif"></i>
+                </button>
+                <button class="side-item" data-screen="profile" onclick="showScreen('profile')">
+                    <span><i data-lucide="user"></i></span><span>Profil</span>
+                </button>
+            </nav>
+            <div class="side-user" id="sideUser">
+                <div class="avatar avatar-small" id="sideAvatar">B</div>
+                <div><b id="sideName">Bara</b><small id="sideEmail">bara@email.com</small></div>
+            </div>
+        </aside>
+
+        <!-- Mobile topbar -->
+        <header class="topbar">
+            <div class="brand"><span class="brand-mark">c</span><span>connected</span></div>
+        </header>
+
+        <section id="app" class="app-content">
+
+            <!-- ============ LOGIN ============ -->
+            <section class="screen active" id="screen-login">
+                <div class="auth-hero-nav">
+                    <div class="brand"><span class="brand-mark">c</span><span>connected</span></div>
+                    <div class="auth-hero-links">
+                        <span>Sekitar kamu</span>
+                        <span>Minat sama</span>
+                        <span>Obrolan langsung</span>
+                    </div>
+                    <button type="button" class="auth-pill-top" onclick="showScreen('register')">+ Daftar</button>
+                </div>
+
+                <div class="hero-collage">
+                    <span class="sparkle s-1">✦</span>
+                    <span class="sparkle s-2">✦</span>
+                    <span class="sparkle s-3">✦</span>
+                    <span class="sparkle s-4">✦</span>
+
+                    <div class="col-node n-sm-left">
+                        <span>S</span>
+                        <i class="plus-badge">+</i>
+                    </div>
+
+                    <div class="col-node n-md-left" style="background:#f5dfd3">
+                        <span>A</span>
+                        <i class="plus-badge">+</i>
+                    </div>
+
+                    <div class="col-node n-xs-bottom" style="background:#e0e7df">
+                        <span>D</span>
+                        <i class="plus-badge">+</i>
+                    </div>
+
+                    <div class="col-node n-lg-center" style="background:#ead9e9">
+                        <span>R</span>
+                        <i class="plus-badge">+</i>
+                    </div>
+
+                    <div class="col-node n-lg-bottom" style="background:#e9e1d5">
+                        <span>N</span>
+                        <i class="plus-badge">+</i>
+                    </div>
+
+                    <div class="col-node n-md-right" style="background:#f5dfd3">
+                        <span>F</span>
+                        <i class="plus-badge">+</i>
+                    </div>
+
+                    <div class="col-node n-sm-right">
+                        <span>M</span>
+                        <i class="plus-badge">+</i>
+                    </div>
+
+                    <div class="float-pill p-top-left">
+                        <span class="pill-icon">⌖</span>
+                        <div><small>Jarak terdekat</small><b>350 m darimu</b></div>
+                    </div>
+
+                    <div class="float-pill p-bot-left">
+                        <span class="pill-icon">♡</span>
+                        <div><small>Minat sama</small><b>Ngopi & Coding</b></div>
+                    </div>
+
+                    <div class="float-pill p-top-right">
+                        <span class="pill-icon">✦</span>
+                        <div><small>Koneksi baru</small><b>+12 teman aktif</b></div>
+                    </div>
+
+                    <div class="float-pill p-bot-right">
+                        <span class="pill-icon">✉</span>
+                        <div><small>Obrolan baru</small><b>Hai, kenalan yuk!</b></div>
+                    </div>
+                </div>
+
+                <div class="hero-copy">
+                    <h1>Teman baru,<br><span>cerita baru.</span></h1>
+                    <p class="muted intro">Bangun koneksi bermakna dengan orang-orang di sekitarmu berdasarkan jarak dan
+                        minat yang sama.</p>
+                </div>
+
+                <form id="loginForm" class="form-stack auth-compact-form">
+                    <label>Email<input id="loginEmail" type="email" placeholder="nama@email.com" required></label>
+                    <label>Kata sandi
+                        <div style="position:relative;display:flex;align-items:center">
+                            <input id="loginPassword" type="password" placeholder="Masukkan kata sandi"
+                                style="padding-right:42px;width:100%" required>
+                            <button type="button" onclick="togglePassword('loginPassword', this)"
+                                aria-label="Lihat kata sandi"
+                                style="position:absolute;right:10px;background:none;border:none;padding:4px;cursor:pointer;color:#7A5C8E;display:flex;align-items:center;justify-content:center">
+                                <i data-lucide="eye" style="width:18px;height:18px"></i>
+                            </button>
+                        </div>
+                    </label>
+                    <button class="primary-button hero-cta-btn" type="submit">✦ Masuk sekarang</button>
+                </form>
+
+                <p class="switch-auth">Belum punya akun? <button type="button" class="text-button"
+                        onclick="showScreen('register')">Daftar</button></p>
+            </section>
+
+            <!-- ============ REGISTER ============ -->
+            <section class="screen" id="screen-register">
+                <button class="back-button" onclick="showScreen('login')">← Kembali</button>
+                <p class="eyebrow">MULAI TERHUBUNG</p>
+                <h1>Kenalan lebih<br><span>dekat.</span></h1>
+                <form id="registerForm" class="form-stack">
+                    <label>Nama lengkap<input id="regName" placeholder="Nama kamu" required></label>
+                    <label>Email<input id="regEmail" type="email" placeholder="nama@email.com" required></label>
+                    <label>Kata sandi
+                        <div style="position:relative;display:flex;align-items:center">
+                            <input id="regPassword" type="password" minlength="6"
+                                placeholder="Minimal 6 karakter" style="padding-right:42px;width:100%" required>
+                            <button type="button" onclick="togglePassword('regPassword', this)"
+                                aria-label="Lihat kata sandi"
+                                style="position:absolute;right:10px;background:none;border:none;padding:4px;cursor:pointer;color:#7A5C8E;display:flex;align-items:center;justify-content:center">
+                                <i data-lucide="eye" style="width:18px;height:18px"></i>
+                            </button>
+                        </div>
+                    </label>
+                    <button class="primary-button">Buat akun</button>
+                </form>
+                <p class="switch-auth">Sudah punya akun? <button class="text-button"
+                        onclick="showScreen('login')">Masuk</button></p>
+            </section>
+
+            <!-- ============ ONBOARDING ============ -->
+            <section class="screen" id="screen-onboarding">
+                <div class="onboarding-header">
+                    <button class="back-button round" onclick="obExit()" aria-label="Kembali">
+                        <i data-lucide="arrow-left"></i>
+                    </button>
+                    <div class="progress-track"><span id="obProgress"></span></div>
+                    <small class="muted" id="obStepLabel">Langkah 1 dari 3</small>
+                </div>
+
+                <!-- Step 1: Identitas -->
+                <div class="ob-step active" data-step="1">
+                    <p class="eyebrow">KENALAN DULU YUK</p>
+                    <h1>Ceritakan tentang <span>dirimu.</span></h1>
+                    <p class="muted intro">Data ini membantu orang lain mengenalmu lebih baik.</p>
+                    <div class="form-stack">
+                        <label>Nama tampilan<input id="obName" maxlength="40"
+                                placeholder="Nama yang ingin kamu tampilkan"></label>
+                        <label>Umur<input id="obAge" type="number" min="13" max="100" placeholder="Contoh: 22"></label>
+                        <label>Gender
+                            <div class="chip-select" id="obGender">
+                                <button type="button" class="chip-btn" data-val="Laki-laki">Laki-laki</button>
+                                <button type="button" class="chip-btn" data-val="Perempuan">Perempuan</button>
+                                <button type="button" class="chip-btn" data-val="Lainnya">Lainnya</button>
+                                <button type="button" class="chip-btn" data-val="Tidak disebutkan">Tidak
+                                    disebutkan</button>
+                            </div>
+                        </label>
+                        <label>Kota<input id="obCity" maxlength="40" placeholder="Contoh: Bandung"></label>
+                        <label>Bio singkat<textarea id="obBio" maxlength="120" rows="2"
+                                placeholder="Mahasiswa, suka ngopi dan ngoding..."></textarea></label>
+                    </div>
+                    <button class="primary-button" onclick="obNext()">Lanjut →</button>
+                </div>
+
+                <!-- Step 2: Minat -->
+                <div class="ob-step" data-step="2">
+                    <p class="eyebrow">PILIH MINATMU</p>
+                    <h1>Kamu suka <span>apa?</span></h1>
+                    <p class="muted intro">Pilih minimal <b>3 minat</b> agar rekomendasi lebih akurat.</p>
+                    <div class="wrapchips" id="obInts"></div>
+                    <div class="addrow" style="margin-top:12px">
+                        <input id="obNewInt" maxlength="24" placeholder="Minat lainnya (opsional)">
+                        <button type="button" onclick="obAddCustomInt()">+ Tambah</button>
+                    </div>
+                    <p class="muted tiny" style="margin-top:12px" id="obIntCount">0 minat dipilih · butuh min. 3</p>
+                    <button class="primary-button" id="obIntNext" onclick="obNext()">Lanjut →</button>
+                    <button class="secondary-button" onclick="obBack()">← Kembali</button>
+                </div>
+
+                <!-- Step 3: Konfirmasi -->
+                <div class="ob-step" data-step="3">
+                    <p class="eyebrow">TERAKHIR!</p>
+                    <h1>Semua <span>siap.</span></h1>
+                    <p class="muted intro">Periksa sebentar, lalu mulai cari teman.</p>
+                    <div class="ob-summary">
+                        <div class="ob-summary-avatar" id="obSummaryAvatar">B</div>
+                        <div class="ob-summary-row"><span>Nama</span><b id="obSumName">—</b></div>
+                        <div class="ob-summary-row"><span>Umur</span><b id="obSumAge">—</b></div>
+                        <div class="ob-summary-row"><span>Gender</span><b id="obSumGender">—</b></div>
+                        <div class="ob-summary-row"><span>Kota</span><b id="obSumCity">—</b></div>
+                        <div class="ob-summary-row"><span>Bio</span><b id="obSumBio">—</b></div>
+                        <div class="ob-summary-row"><span>Minat</span><b id="obSumInts">—</b></div>
+                    </div>
+                    <button class="primary-button" onclick="obFinish()">Mulai jelajahi ✦</button>
+                    <button class="secondary-button" onclick="obBack()">← Ubah</button>
+                </div>
+
+                <button class="text-button center" style="margin:18px auto 0;display:block" onclick="obSkip()">Lewati
+                    onboarding</button>
+            </section>
+
+            <!-- ============ DISCOVER ============ -->
+            <section class="screen" id="screen-discover">
+                <div class="discover-layout">
+                    <!-- Kolom Tengah: Search, Filter Tab, Lokasi/Radar & Feed Utama -->
+                    <div class="discover-main">
+                        <div class="discover-top">
+                            <div class="search-box discover-search" onclick="showScreen('search')">
+                                <i data-lucide="search"></i>
+                                <input type="text" placeholder="Cari teman, kampus, atau minat..." readonly>
+                            </div>
+                            <div class="discover-tabs">
+                                <button type="button" class="d-tab active"
+                                    onclick="showScreen('discover')">Semua</button>
+                                <button type="button" class="d-tab" onclick="showScreen('search')">Terdekat (&lt; 2
+                                    km)</button>
+                                <button type="button" class="d-tab" onclick="showScreen('search')">Minat Sama</button>
+                                <button type="button" class="d-tab" onclick="showScreen('connections')">Koneksi</button>
+                            </div>
+                        </div>
+
+                        <div class="location-banner">
+                            <span class="pin">⌖</span>
+                            <div><b>Lokasi kamu</b><small id="locationLabel">Aktifkan lokasi untuk menemukan
+                                    teman</small></div>
+                            <button class="small-link" onclick="showScreen('location')">Atur</button>
+                        </div>
+
+                        <div id="scanArea"></div>
+
+                        <div class="feed-card-box">
+                            <div class="section-heading">
+                                <h2>Orang di sekitarmu</h2>
+                                <button class="text-button" onclick="showScreen('search')">Lihat semua</button>
+                            </div>
+                            <div id="peopleGrid" class="people-grid"></div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Widget Rekomendasi & Aktivitas (Desktop) -->
+                    <aside class="discover-aside">
+                        <div class="widget-card">
+                            <div class="section-heading">
+                                <h2>Mungkin kamu kenal</h2>
+                                <span class="muted tiny">Pilihan</span>
+                            </div>
+                            <div id="suggestionList" class="suggestion-list"></div>
+                            <button type="button" class="widget-more-btn" onclick="showScreen('search')">Lihat semua
+                                rekomendasi</button>
+                        </div>
+
+                        <div class="widget-card">
+                            <div class="section-heading">
+                                <h2>Akses cepat</h2>
+                            </div>
+                            <div class="quick-activity-list">
+                                <div class="quick-act-item" onclick="showScreen('notifications')">
+                                    <span class="qa-icon">♡</span>
+                                    <div><b>Koneksi Terbaru</b><small>Lihat siapa yang terhubung denganmu</small></div>
+                                </div>
+                                <div class="quick-act-item" onclick="showScreen('messages')">
+                                    <span class="qa-icon">✉</span>
+                                    <div><b>Pesan Masuk</b><small>Lanjutkan obrolan dengan temanmu</small></div>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- ============ MESSAGES ============ -->
+            <section class="screen" id="screen-messages">
+                <p class="eyebrow">TETAP TERHUBUNG</p>
+                <h1>Pesan</h1>
+                <div class="search-box">⌕ <input id="chatFilter" placeholder="Cari percakapan..."></div>
+                <div id="chatList" class="chat-list"></div>
+            </section>
+
+            <!-- ============ CHAT ============ -->
+            <section class="screen" id="screen-chat">
+                <div class="chat-empty">
+                    <div class="chat-empty-icon"><i data-lucide="message-square"></i></div>
+                    <h2>Mulai percakapan</h2>
+                    <p class="muted">Pilih percakapan yang ada di samping atau cari teman baru untuk mulai mengobrol.
+                    </p>
+                    <button class="primary-button" onclick="showScreen('search')">Cari teman</button>
+                </div>
+
+                <div class="chat-header">
+                    <button class="back-button round" onclick="showScreen('messages')" aria-label="Kembali">←</button>
+                    <div class="avatar avatar-small" id="chatAvatar">A</div>
+                    <div>
+                        <b id="chatName">Alya Salsabila</b>
+                        <small id="chatStatus"></small>
+                    </div>
+                    <button class="chat-profile-btn" onclick="openChatProfile()">Profil</button>
+                </div>
+
+                <div id="chatMessages" class="chat-messages"></div>
+
+                <form id="messageForm" class="message-composer">
+                    <input type="file" id="chatMediaInput" accept="image/*,video/mp4,video/webm" hidden>
+                    <button type="button" id="chatMediaBtn" class="icon-button" title="Kirim foto atau video"
+                        aria-label="Kirim foto atau video">📎</button>
+                    <input id="messageInput" placeholder="Tulis pesan..." autocomplete="off">
+                    <button class="send-button" type="submit" aria-label="Kirim">➤</button>
+                </form>
+            </section>
+
+            <!-- ============ NOTIFICATIONS ============ -->
+            <section class="screen" id="screen-notifications">
+                <p class="eyebrow">AKTIVITAS</p>
+                <h1>Notifikasi</h1>
+                <div id="notifList" class="notif-list"></div>
+            </section>
+
+            <!-- ============ PROFILE ============ -->
+            <section class="screen" id="screen-profile">
+                <div class="profile-layout">
+                    <!-- Kolom Kiri: Kartu Identitas Horizontal + Statistik -->
+                    <div class="profile-left-col">
+                        <div class="profile-header-card">
+                            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+                                <div class="profile-avatar" id="profileAvatar" style="overflow:hidden">B</div>
+                                <button type="button" class="chip-btn" style="font-size:11px;padding:4px 12px"
+                                    onclick="openEditProfileModal()">✎ Edit Profile</button>
+                            </div>
+                            <div class="profile-header-info">
+                                <h2 id="profileName">Bara</h2>
+                                <p id="profileEmail" class="muted">bara@email.com</p>
+                                <span class="profile-pill" id="profileMeta">✦ Member Connected</span>
+                                <p id="profileBioText" class="muted" style="font-size:13px;margin-top:8px;line-height:1.4"></p>
+                            </div>
+                        </div>
+
+                        <div class="stats-row profile-stats-card">
+                            <div onclick="showScreen('connections')" style="cursor:pointer">
+                                <b id="connectionCount">0</b><small>Koneksi</small>
+                            </div>
+                            <div>
+                                <b id="interestCount">0</b><small>Minat</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Grup Menu (Akun & Preferensi) + Minat -->
+                    <div class="profile-right-col">
+                        <p class="profile-group-label">Akun &amp; Koneksi</p>
+                        <div class="profile-group-card">
+                            <div class="menu-list">
+                                <button onclick="showScreen('connections')">
+                                    <span class="m-icon"><i data-lucide="users"></i></span>
+                                    <span class="m-label">Koneksi saya</span>
+                                    <i>→</i>
+                                </button>
+                                <button onclick="openOnboarding(true)">
+                                    <span class="m-icon"><i data-lucide="user-pen"></i></span>
+                                    <span class="m-label">Edit identitas lengkap</span>
+                                    <i>→</i>
+                                </button>
+                                <button onclick="showScreen('location')">
+                                    <span class="m-icon"><i data-lucide="map-pin"></i></span>
+                                    <span class="m-label">Pengaturan lokasi</span>
+                                    <span class="m-val">Aktif</span>
+                                    <i>→</i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <p class="profile-group-label">Minat &amp; Rekomendasi</p>
+                        <div class="profile-group-card profile-ints-box">
+                            <div class="wrapchips" id="myInts"></div>
+                        </div>
+
+                        <p class="profile-group-label">Lainnya</p>
+                        <div class="profile-group-card">
+                            <div class="menu-list">
+                                <button class="logout-btn" onclick="logout()">
+                                    <span class="m-icon"><i data-lucide="log-out"></i></span>
+                                    <span class="m-label">Keluar akun</span>
+                                    <i>→</i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="account-danger-zone">
+                            <span class="danger-zone-label">Kelola Akun</span>
+                            <div class="danger-zone-actions">
+                                <button type="button" class="btn-delete-account" onclick="deleteMyAccount()">
+                                    Hapus Akun Permanen
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal Edit Profile -->
+                <div id="editProfileModal" style="display:none;position:fixed;inset:0;background:rgba(24,18,32,0.55);backdrop-filter:blur(4px);z-index:999;align-items:center;justify-content:center;padding:18px">
+                    <div style="background:#fff;border-radius:24px;padding:22px;width:100%;max-width:400px;box-shadow:0 20px 50px rgba(31,27,36,0.2)">
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+                            <h3 style="margin:0;font-size:18px;color:#1F1B24">Edit Profile</h3>
+                            <button type="button" onclick="closeEditProfileModal()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#7c7284">✕</button>
+                        </div>
+
+                        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:16px">
+                            <div class="profile-avatar" id="editModalAvatar" style="width:76px;height:76px;font-size:26px;overflow:hidden">B</div>
+                            <input type="file" id="avatarInput" accept="image/*" hidden>
+                            <button type="button" class="chip-btn" style="font-size:12px;padding:5px 12px"
+                                onclick="document.getElementById('avatarInput').click()">Edit Foto</button>
+                        </div>
+
+                        <div class="form-stack" style="gap:12px">
+                            <label>Nama tampilan
+                                <input id="pName" class="profile-input" maxlength="30" placeholder="Nama kamu">
+                            </label>
+                            <label>Biodata singkat
+                                <textarea id="pBio" class="profile-input" maxlength="120" rows="3"
+                                    placeholder="Tulis bio singkat tentang dirimu..."></textarea>
+                            </label>
+                        </div>
+
+                        <div style="display:flex;gap:10px;margin-top:18px">
+                            <button type="button" class="secondary-button" style="margin-top:0;flex:1"
+                                onclick="closeEditProfileModal()">Batal</button>
+                            <button type="button" class="primary-button" style="margin-top:0;flex:1"
+                                onclick="saveEditProfileModal()">Simpan</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ PERSON ============ -->
+            <section class="screen" id="screen-person">
+                <button class="back-button" onclick="goBack()">← Kembali</button>
+                <div class="person-profile">
+                    <div class="person-avatar" id="personAvatar">A</div>
+                    <h1 id="personName">Alya Salsabila</h1>
+                    <p class="muted" id="personMeta">—</p>
+                    <span class="profile-pill">● Aktif</span>
+                </div>
+                <div class="detail-card">
+                    <b>Tentang</b>
+                    <p id="personBio">...</p>
+                    <b>Minat</b>
+                    <div class="chips" id="personInterests"></div>
+                    <div id="personShared" style="margin-top:10px"></div>
+                </div>
+                <button class="primary-button" id="connectBtn" onclick="connectPerson()">♡ Hubungkan</button>
+                <button class="secondary-button" id="personChatBtn" onclick="openChatFromPerson()">Kirim pesan</button>
+            </section>
+
+            <!-- ============ CONNECTIONS ============ -->
+            <section class="screen" id="screen-connections">
+                <button class="back-button" onclick="showScreen('profile')">← Profil</button>
+                <p class="eyebrow">LINGKARAN SOSIALMU</p>
+                <h1>Koneksi</h1>
+                <div id="connectionsList" class="suggestion-list"></div>
+            </section>
+
+            <!-- ============ LOCATION ============ -->
+            <section class="screen" id="screen-location">
+                <button class="back-button" onclick="showScreen('discover')">← Kembali</button>
+                <div class="location-illustration">
+                    <div class="map-ring ring-a"></div>
+                    <div class="map-ring ring-b"></div>
+                    <div class="map-pin">⌖</div>
+                </div>
+                <p class="eyebrow center">KONEKSI BERDASARKAN LOKASI</p>
+                <h1 class="center">Temukan teman<br><span>di dekatmu.</span></h1>
+                <p class="muted center">Bagikan lokasi saat menggunakan aplikasi agar kami dapat menampilkan orang-orang
+                    di sekitarmu. Lokasi hanya berlaku 30 menit.</p>
+                <button class="primary-button" onclick="activateLocation()">Aktifkan lokasi</button>
+                <button class="secondary-button" onclick="showScreen('discover')">Nanti saja</button>
+            </section>
+
+            <!-- ============ SEARCH ============ -->
+            <section class="screen" id="screen-search">
+                <button class="back-button" onclick="showScreen('discover')">← Kembali</button>
+                <p class="eyebrow">JELAJAHI KONEKSI</p>
+                <h1>Mencari teman</h1>
+                <div class="search-box">⌕ <input id="peopleFilter" placeholder="Cari nama atau minat..."></div>
+                <div class="filter-chips">
+                    <button class="filter-chip selected" data-filter="nearest">Terdekat</button>
+                    <button class="filter-chip" data-filter="shared">Minat sama</button>
+                    <button class="filter-chip" data-filter="all">Semua</button>
+                </div>
+                <div id="searchPeople" class="suggestion-list"></div>
+            </section>
+
+            <!-- ============ EXPIRED ============ -->
+            <section class="screen" id="screen-expired">
+                <div class="expired-visual">
+                    <div class="expired-circle">⌖</div><span>•</span><span>•</span>
+                </div>
+                <p class="eyebrow center">LOKASI KEDALUWARSA</p>
+                <h1 class="center">Teman baru,<br><span>tak jauh darimu.</span></h1>
+                <p class="muted center">Sesi berbagi lokasi kamu sudah berakhir. Aktifkan kembali untuk menemukan orang
+                    di sekitar.</p>
+                <button class="primary-button" onclick="activateLocation()">Perbarui lokasi</button>
+                <button class="secondary-button" onclick="showScreen('discover')">Kembali ke beranda</button>
+            </section>
+        </section>
+
+        <nav class="bottom-nav" id="bottomNav">
+            <button class="nav-item active" data-screen="discover" onclick="showScreen('discover')">
+                <span><i data-lucide="home"></i></span><small>Beranda</small>
+            </button>
+            <button class="nav-item" data-screen="messages" onclick="showScreen('messages')">
+                <span><i data-lucide="message-square"></i></span><small>Pesan</small><i class="nav-badge"
+                    data-badge="messages"></i>
+            </button>
+            <button class="nav-item" data-screen="notifications" onclick="showScreen('notifications')">
+                <span><i data-lucide="bell"></i></span><small>Notif</small><i class="nav-badge" data-badge="notif"></i>
+            </button>
+            <button class="nav-item" data-screen="profile" onclick="showScreen('profile')">
+                <span><i data-lucide="user"></i></span><small>Profil</small>
+            </button>
+        </nav>
+        <div id="toast" class="toast"></div>
+    </main>
+
+    <script src="script.js?v=121"></script>
+    <script>if (window.lucide) lucide.createIcons();</script>
+</body>
+</html>
